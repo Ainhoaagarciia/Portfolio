@@ -180,8 +180,6 @@
     const untranslated = new Set();
     let originalTitle = '';
     let collected = false;
-    let activeLanguage = null;
-    let languageTransitionTimer = null;
 
     function collect() {
         if (collected) return;
@@ -254,37 +252,10 @@
     function setLanguage(lang, persist) {
         if (SUPPORTED.indexOf(lang) === -1) lang = SOURCE_LANG;
         collect();
-
-        const applyLanguage = () => {
-            translate(lang);
-            document.documentElement.lang = lang;
-            updateSwitch(lang);
-            activeLanguage = lang;
-            document.dispatchEvent(new CustomEvent('portfolio:language', { detail: { lang: lang } }));
-        };
-
-        if (languageTransitionTimer !== null) {
-            clearTimeout(languageTransitionTimer);
-            languageTransitionTimer = null;
-        }
-
-        const shouldAnimate = activeLanguage !== null &&
-            activeLanguage !== lang &&
-            !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (shouldAnimate) {
-            document.body.classList.add('language-changing');
-            languageTransitionTimer = window.setTimeout(() => {
-                applyLanguage();
-                languageTransitionTimer = null;
-                window.requestAnimationFrame(() => {
-                    document.body.classList.remove('language-changing');
-                });
-            }, 120);
-        } else {
-            document.body.classList.remove('language-changing');
-            applyLanguage();
-        }
+        translate(lang);
+        document.documentElement.lang = lang;
+        updateSwitch(lang);
+        document.dispatchEvent(new CustomEvent('portfolio:language', { detail: { lang: lang } }));
 
         if (persist) {
             try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* modo privado, etc. */ }

@@ -28,11 +28,6 @@ body {
     color: var(--text-main);
     line-height: 1.7;
     overflow-x: hidden;
-    transition: opacity 0.2s ease;
-}
-
-body.language-changing {
-    opacity: 0.35;
 }
 
 .animate-on-scroll {
@@ -1140,10 +1135,6 @@ body.language-changing {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body {
-        transition: none;
-    }
-
     .lqmm-emblem-ring-first,
     .lqmm-emblem-ring-second,
     .lqmm-emblem-center,
