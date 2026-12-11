@@ -24,22 +24,32 @@
     <nav class="navbar">
         <div class="nav-content">
             <a href="#" class="logo">Ainhoa García Sanz<span>.dev</span></a>
-            <!-- Botón Hamburguesa (Visible solo en tablet/móvil donde los links se ocultan) -->
-            <button class="menu-toggle" aria-label="Abrir menú" id="menuToggle">
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-                <span class="hamburger-line"></span>
-            </button>
-            <div class="nav-links" id="navLinks">
-                <a href="#sobre-mi">Sobre mí</a>
-                <a href="#experiencia">Experiencia</a>
-                <a href="#trayectoria">Formación</a>
-                <a href="#certificaciones">Certificaciones</a>
-                <a href="#proyectos">Proyectos</a>
-                <a href="#logros">Logros</a>
-                <a href="#stack">Stack</a>
-                <a href="#contacto" class="nav-contact-link">Contacto <i class="fa-solid fa-arrow-right"
-                        style="font-size: 0.75rem;"></i></a>
+            <div class="nav-right">
+                <div class="nav-links" id="navLinks">
+                    <a href="#sobre-mi">Sobre mí</a>
+                    <a href="#experiencia">Experiencia</a>
+                    <a href="#trayectoria">Formación</a>
+                    <a href="#certificaciones">Certificaciones</a>
+                    <a href="#proyectos">Proyectos</a>
+                    <a href="#logros">Logros</a>
+                    <a href="#stack">Stack</a>
+                    <a href="#contacto" class="nav-contact-link">Contacto <i class="fa-solid fa-arrow-right"
+                            style="font-size: 0.75rem;"></i></a>
+                </div>
+
+                <!-- Selector de idioma (ES / EN) -->
+                <div class="lang-switch" data-lang="es" role="group" aria-label="Idioma / Language">
+                    <span class="lang-thumb" aria-hidden="true"></span>
+                    <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="true">ES</button>
+                    <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
+                </div>
+
+                <!-- Botón Hamburguesa (Visible solo en tablet/móvil donde los links se ocultan) -->
+                <button class="menu-toggle" aria-label="Abrir menú" id="menuToggle">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
             </div>
         </div>
     </nav>
@@ -830,6 +840,7 @@
         </div>
         </div>
     </section>
+    <script src="i18n.js"></script>
     <script src="index.js"></script>
 </body>
 

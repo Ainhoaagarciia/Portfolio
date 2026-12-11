@@ -28,6 +28,11 @@ body {
     color: var(--text-main);
     line-height: 1.7;
     overflow-x: hidden;
+    transition: opacity 0.2s ease;
+}
+
+body.language-changing {
+    opacity: 0.35;
 }
 
 .animate-on-scroll {
@@ -1135,6 +1140,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+
     .lqmm-emblem-ring-first,
     .lqmm-emblem-ring-second,
     .lqmm-emblem-center,
@@ -1338,7 +1347,6 @@ body {
 }
 
 .lqmm-pill-details .achievement-row p {
-    min-height: 8.5rem;
     line-height: 1.4;
 }
 
@@ -2125,7 +2133,7 @@ body {
 
     .container,
     .nav-content {
-        padding: 0 3rem;
+        padding: 0 clamp(1.25rem, 6vw, 1.5rem);
     }
 
     /* ── Menú hamburguesa  ── */
@@ -2552,6 +2560,7 @@ body {
     /* Imagen */
     .achievement-thumb {
         width: 100% !important;
+        min-width: 0 !important;
         height: auto;
         max-height: 240px;
         object-fit: contain;
@@ -2638,5 +2647,160 @@ body {
 
     .contact-footer-bar {
         font-size: 0.78rem;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   SELECTOR DE IDIOMA (ES / EN)
+   ══════════════════════════════════════════════════════════════ */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+
+.lang-switch {
+    --lang-pad: 3px;
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    flex-shrink: 0;
+    padding: var(--lang-pad);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background: var(--bg-surface);
+}
+
+/* Pastilla que se desliza bajo el idioma activo */
+.lang-thumb {
+    position: absolute;
+    top: var(--lang-pad);
+    bottom: var(--lang-pad);
+    left: var(--lang-pad);
+    width: calc((100% - 2 * var(--lang-pad)) / 2);
+    border-radius: 30px;
+    background: var(--burgundy);
+    box-shadow: 0 2px 6px rgba(74, 21, 27, 0.25);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.lang-switch[data-lang="en"] .lang-thumb {
+    transform: translateX(100%);
+}
+
+.lang-btn {
+    position: relative;
+    z-index: 1;
+    min-width: 2.5rem;
+    padding: 0.3rem 0.6rem;
+    border: none;
+    border-radius: 30px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-align: center;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.lang-btn:hover {
+    color: var(--burgundy);
+}
+
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-pressed="true"]:hover {
+    color: #ffffff;
+    cursor: default;
+}
+
+.lang-btn:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 2px;
+}
+
+/* Escritorio justo por encima del punto donde aparece la hamburguesa:
+   se compactan los enlaces para que quepa el selector */
+@media (min-width: 1033px) and (max-width: 1200px) {
+    .nav-right {
+        gap: 1.1rem;
+    }
+
+    .nav-links {
+        gap: 1.1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+
+    .lang-btn {
+        min-width: 2.1rem;
+        padding: 0.28rem 0.45rem;
+    }
+}
+
+/* Tablet / móvil: el selector queda en la cabecera, junto a la hamburguesa */
+@media (max-width: 1032px) {
+    .nav-right {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-content {
+        gap: 0.75rem;
+    }
+
+    .nav-right {
+        gap: 0.75rem;
+    }
+
+    .logo {
+        min-width: 0;
+        font-size: clamp(0.875rem, 4vw, 1rem);
+    }
+
+    .lang-btn {
+        min-width: 1.9rem;
+        padding: 0.28rem 0.4rem;
+        font-size: 0.66rem;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   AJUSTES RESPONSIVE (idiomas)
+   ══════════════════════════════════════════════════════════════ */
+
+/* Hero: el contenedor ocupa siempre todo el ancho disponible. Antes se
+   encogía según la longitud del texto, y el hero cambiaba de ancho y de
+   márgenes según el idioma. */
+.hero > .container {
+    width: 100%;
+}
+
+/* Tablet / móvil: el hero va en una sola columna. Se alinea a la izquierda,
+   con el mismo margen que el logo y el resto de secciones (antes se centraba
+   cada bloque según lo largo que fuera su texto). */
+@media (max-width: 1032px) {
+    .hero-grid {
+        align-items: stretch;
+    }
+}
+
+/* Título de "Sobre mí" en pantallas pequeñas: la parte en cursiva fluye en
+   la misma línea (en vez de ir siempre en un bloque aparte) y las líneas se
+   reparten de forma equilibrada, para que no quede una palabra suelta. */
+@media (max-width: 700px) {
+    .about-main-title-centered {
+        text-wrap: balance;
+    }
+
+    .about-main-title-centered span {
+        display: inline;
     }
 }

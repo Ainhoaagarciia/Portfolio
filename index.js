@@ -113,3 +113,72 @@ function updateCarousel(carouselId, index) {
         initMenu();
     }
 })();
+
+
+// --- Cards de logros: fotos alineadas por fila, sin huecos de más ---
+// En pantallas con dos columnas, los textos de las cards de una misma fila
+// (y solo las abiertas) toman la altura del más largo. Así las fotos quedan
+// alineadas y el hueco entre texto y foto es el mínimo necesario.
+(function () {
+    function alignAchievementCards() {
+        document.querySelectorAll('.lqmm-accordion-stack').forEach((stack) => {
+            const items = Array.from(stack.querySelectorAll('details.lqmm-pill-details'))
+                .map((d) => ({
+                    d,
+                    s: d.querySelector('.lqmm-sum-left'),   // etiqueta + título
+                    p: d.querySelector('.achievement-row p')
+                }))
+                .filter((it) => it.p);
+
+            // 1) Quitar ajustes anteriores (idioma distinto, otro ancho, etc.)
+            items.forEach((it) => {
+                it.p.style.minHeight = '';
+                if (it.s) it.s.style.minHeight = '';
+            });
+
+            // 2) Agrupar por fila las cards abiertas
+            const rows = new Map();
+            items.forEach((it) => {
+                if (!it.d.open) return;
+                const top = Math.round(it.d.offsetTop);
+                if (!rows.has(top)) rows.set(top, []);
+                rows.get(top).push(it);
+            });
+
+            // 3) En cada fila, títulos y textos miden como el más alto
+            //    (así las fotos quedan a la misma altura aunque una etiqueta o un título ocupe más líneas)
+            rows.forEach((row) => {
+                if (row.length < 2) return;
+                const tallestTitle = Math.max(...row.map((it) => it.s ? it.s.getBoundingClientRect().height : 0));
+                const tallestText = Math.max(...row.map((it) => it.p.getBoundingClientRect().height));
+                row.forEach((it) => {
+                    if (it.s) it.s.style.minHeight = Math.ceil(tallestTitle) + 'px';
+                    it.p.style.minHeight = Math.ceil(tallestText) + 'px';
+                });
+            });
+        });
+
+        // Si alguna card se está abriendo, ajustar la altura final de su animación
+        document.querySelectorAll('.lqmm-pill-details[open] .accordion-content-inner').forEach((c) => {
+            const mh = c.style.maxHeight;
+            if (mh && mh !== 'none' && mh !== '0px') c.style.maxHeight = c.scrollHeight + 'px';
+        });
+    }
+
+    let queued = false;
+    function scheduleAlign() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+            queued = false;
+            alignAchievementCards();
+        });
+    }
+
+    window.addEventListener('resize', scheduleAlign);
+    window.addEventListener('load', scheduleAlign);
+    document.addEventListener('toggle', scheduleAlign, true);        // abrir / cerrar una card
+    document.addEventListener('portfolio:language', scheduleAlign);  // cambio de idioma (i18n.js)
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleAlign);
+    scheduleAlign();
+})();
