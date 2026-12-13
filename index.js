@@ -182,3 +182,60 @@ function updateCarousel(carouselId, index) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleAlign);
     scheduleAlign();
 })();
+
+
+// --- Banda de especialidades: se clona el grupo para que el bucle sea continuo ---
+// (edita solo el primer grupo en el HTML; las copias se generan aquí)
+(function () {
+    const track = document.querySelector('.ticker-track');
+    const group = track && track.querySelector('.ticker-group');
+    if (!group) return;
+
+    for (let i = 0; i < 3; i++) {
+        const copy = group.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');   // los lectores de pantalla leen una sola vez
+        track.appendChild(copy);
+    }
+})();
+
+
+// --- Aparición de títulos y de grupos (píldoras, cards, stack) ---
+// Marca los elementos y les añade la clase "rv-in" cuando entran en pantalla;
+// las animaciones están al final de style.css.
+(function () {
+    if (!('IntersectionObserver' in window)) return;
+
+    const titles = document.querySelectorAll('section h2, .tools-title-burgundy');
+    const groups = document.querySelectorAll([
+        '.about-tags-row-centered',   // píldoras de Sobre mí
+        '.about-tags-row',            // tecnologías de la experiencia
+        '.education-list',            // estudios
+        '.certs-cards-grid',          // certificaciones
+        '.lqmm-accordion-stack',      // cards de logros
+        '.tools-creative-grid'        // stack
+    ].join(','));
+
+    const reveal = (threshold) => new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('rv-in');
+            obs.unobserve(entry.target);
+        });
+    }, { threshold, rootMargin: '0px 0px -8% 0px' });
+
+    const titleObserver = reveal(0.4);
+    titles.forEach((el) => {
+        el.classList.add('rv-title');
+        titleObserver.observe(el);
+    });
+
+    const groupObserver = reveal(0.12);
+    groups.forEach((group) => {
+        Array.from(group.children).forEach((child, i) => {
+            child.classList.add('rv-item');
+            child.style.setProperty('--i', i);   // orden dentro del grupo → retardo
+        });
+        group.classList.add('rv-group');
+        groupObserver.observe(group);
+    });
+})();

@@ -2795,3 +2795,170 @@ body {
         display: inline;
     }
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   CAMBIO DE IDIOMA SUAVE (lo controla i18n.js)
+   El contenido se desvanece, cambia el texto con la página invisible
+   y vuelve a aparecer. La cabecera (con el selector) no se toca.
+   ══════════════════════════════════════════════════════════════ */
+html.lang-fx body > :not(.navbar):not(.editorial-grain):not(script):not(style),
+html.lang-fx .nav-links a {
+    transition: opacity 0.3s ease !important;
+}
+
+html.lang-out body > :not(.navbar):not(.editorial-grain):not(script):not(style),
+html.lang-out .nav-links a {
+    opacity: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.lang-fx body > :not(.navbar):not(.editorial-grain):not(script):not(style),
+    html.lang-fx .nav-links a {
+        transition: none !important;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   BANDA DE ESPECIALIDADES: marquee continuo
+   ══════════════════════════════════════════════════════════════ */
+.specialties-ticker-bar-burgundy {
+    overflow: hidden;
+}
+
+.ticker-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerScroll 34s linear infinite;
+}
+
+.ticker-marquee:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+.ticker-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 2.5rem;
+    padding-right: 2.5rem;            /* igual que el gap: así el bucle no tiene salto */
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+/* hay 4 copias del grupo (las crea index.js): se desplaza exactamente una */
+@keyframes tickerScroll {
+    to { transform: translateX(-25%); }
+}
+
+@media (max-width: 1072px) {
+    .ticker-group {
+        font-size: 0.95rem;
+        gap: 1.75rem;
+        padding-right: 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ticker-group {
+        font-size: 0.85rem;
+        gap: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
+
+/* con "reducir movimiento": banda quieta y centrada, sin copias */
+@media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .ticker-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0 1.25rem;
+    }
+
+    .ticker-group[aria-hidden="true"] {
+        display: none;
+    }
+
+    /* el punto final solo sirve para enlazar una copia con la siguiente */
+    .ticker-group > .ticker-dot:last-child {
+        display: none;
+    }
+
+    .ticker-marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   APARICIÓN DE TÍTULOS Y GRUPOS (la gestiona index.js)
+   Los títulos se "escriben" de izquierda a derecha y la parte en
+   cursiva llega un momento después. Los grupos (píldoras, cards,
+   stack) entran en cascada, uno tras otro.
+   ══════════════════════════════════════════════════════════════ */
+@keyframes accentIn {
+    from { opacity: 0; filter: blur(6px); }
+    to   { opacity: 1; filter: blur(0); }
+}
+
+@keyframes titleWipe {
+    from { clip-path: inset(-0.15em 100% -0.3em -0.05em); }
+    to   { clip-path: inset(-0.15em -0.1em -0.3em -0.05em); }
+}
+
+@keyframes rvItem {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to   { opacity: 1; transform: none; }
+}
+
+.rv-title:not(.rv-in) {
+    opacity: 0;
+}
+
+.rv-title.rv-in {
+    animation: titleWipe 0.85s cubic-bezier(0.5, 0, 0.15, 1) backwards;
+}
+
+.rv-title.rv-in span {
+    animation: accentIn 0.9s ease 0.4s backwards;
+}
+
+.rv-group:not(.rv-in) > .rv-item {
+    opacity: 0;
+}
+
+.rv-group.rv-in > .rv-item {
+    /* 220 ms de margen para que el título vaya primero */
+    animation: rvItem 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(220ms + var(--i, 0) * 90ms) backwards;
+}
+
+/* con "reducir movimiento" (o al imprimir) todo se ve directamente */
+@media (prefers-reduced-motion: reduce), print {
+    .rv-title:not(.rv-in),
+    .rv-group:not(.rv-in) > .rv-item {
+        opacity: 1;
+    }
+
+    .rv-title.rv-in,
+    .rv-title.rv-in span,
+    .rv-group.rv-in > .rv-item {
+        animation: none;
+    }
+}

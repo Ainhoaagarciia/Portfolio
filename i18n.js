@@ -249,8 +249,12 @@
         });
     }
 
+    let currentLang = null;
+    let fadeTimer = null;
+
     function setLanguage(lang, persist) {
         if (SUPPORTED.indexOf(lang) === -1) lang = SOURCE_LANG;
+        currentLang = lang;
         collect();
         translate(lang);
         document.documentElement.lang = lang;
@@ -260,6 +264,28 @@
         if (persist) {
             try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* modo privado, etc. */ }
         }
+    }
+
+    // Cambio con transición: el contenido se desvanece, se cambia el texto con la
+    // página invisible y vuelve a aparecer (los estilos están al final de style.css).
+    function changeLanguage(lang) {
+        if (SUPPORTED.indexOf(lang) === -1 || lang === currentLang) return;
+
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) { setLanguage(lang, true); return; }
+
+        const root = document.documentElement;
+        clearTimeout(fadeTimer);
+        updateSwitch(lang);                          // el selector reacciona al instante
+        root.classList.add('lang-fx', 'lang-out');   // desvanecer
+
+        fadeTimer = setTimeout(() => {
+            setLanguage(lang, true);                 // cambiar textos con todo invisible
+            requestAnimationFrame(() => {
+                root.classList.remove('lang-out');   // volver a mostrar
+                fadeTimer = setTimeout(() => root.classList.remove('lang-fx'), 350);
+            });
+        }, 230);
     }
 
     function initialLanguage() {
@@ -275,7 +301,7 @@
     // ── Inicio ────────────────────────────────────────────────────────────
     function init() {
         document.querySelectorAll('.lang-btn').forEach((btn) => {
-            btn.addEventListener('click', () => setLanguage(btn.dataset.lang, true));
+            btn.addEventListener('click', () => changeLanguage(btn.dataset.lang));
         });
 
         setLanguage(initialLanguage(), false);
@@ -296,5 +322,5 @@
     }
 
     // Por si quieres cambiar el idioma desde otro script: window.setLanguage('en')
-    window.setLanguage = (lang) => setLanguage(lang, true);
+    window.setLanguage = changeLanguage;
 })();
