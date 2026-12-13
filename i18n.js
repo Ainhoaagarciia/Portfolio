@@ -149,6 +149,7 @@
         "Hackatones": "Hackathons",
         "Seis retos. Un mismo impulso.": "Six challenges. One shared drive.",
         "Explora el recorrido": "Explore the journey",
+        "Cerrar el recorrido": "Close the journey",
         "Hackathon The Wave Zaragoza & Otros": "The Wave Hackathon Zaragoza & Others",
         "Participación en diferentes hackatones como \"The Wave Hackaton 2026\" y otros retos tecnológicos desde 2024 con empresas del sector: Hiberus, KPMG, GFT Technologies y NTT Data.": "Participation in various hackathons such as \"The Wave Hackaton 2026\" and other tech challenges since 2024 with industry companies: Hiberus, KPMG, GFT Technologies and NTT Data.",
         "Mi stack tecnológico": "My tech stack",

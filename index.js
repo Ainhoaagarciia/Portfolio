@@ -239,3 +239,135 @@ function updateCarousel(carouselId, index) {
         groupObserver.observe(group);
     });
 })();
+
+
+// --- Cabecera: barra de progreso de lectura y enlace de la sección activa ---
+(function () {
+    const bar = document.querySelector('.scroll-progress');
+
+    // cada enlace del menú con su sección (el orden del menú es el de la página)
+    const targets = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+        .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+        .filter((t) => t.el);
+
+    let activeLink = null;
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const y = window.scrollY;
+
+        // progreso de lectura (0 → 1)
+        if (bar) bar.style.setProperty('--scroll', max > 0 ? Math.min(1, Math.max(0, y / max)).toFixed(4) : 0);
+
+        // sección activa: la última cuyo inicio ya ha pasado el 35 % de la pantalla
+        let current = null;
+        const probe = window.innerHeight * 0.35;
+        targets.forEach((t) => { if (t.el.getBoundingClientRect().top <= probe) current = t; });
+        if (max > 0 && y >= max - 4 && targets.length) current = targets[targets.length - 1];   // final de página
+
+        const next = current ? current.a : null;
+        if (next === activeLink) return;
+        if (activeLink) { activeLink.classList.remove('is-active'); activeLink.removeAttribute('aria-current'); }
+        activeLink = next;
+        if (activeLink) { activeLink.classList.add('is-active'); activeLink.setAttribute('aria-current', 'true'); }
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+    document.addEventListener('toggle', onScroll, true);          // al abrir/cerrar cards cambia la altura
+    document.addEventListener('portfolio:language', onScroll);    // al cambiar de idioma también
+    update();
+})();
+
+
+// --- Líneas de tiempo: se dibujan según se baja y encienden sus nodos ---
+(function () {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const lines = Array.from(document.querySelectorAll('.trajectory-line-col, .education-line-col')).map((col) => ({
+        col,
+        dots: Array.from(col.querySelectorAll('.editorial-node-dot, .editorial-node-dot-light'))
+    }));
+    if (!lines.length) return;
+
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        lines.forEach((l) => {
+            const r = l.col.getBoundingClientRect();
+            // la línea llega al final cuando su extremo inferior alcanza el 70 % de la pantalla
+            const p = reduce || r.height === 0
+                ? 1
+                : Math.min(1, Math.max(0, (window.innerHeight * 0.7 - r.top) / r.height));
+            l.col.style.setProperty('--p', p.toFixed(4));
+            l.dots.forEach((d) => d.classList.toggle('is-lit', p * r.height >= d.offsetTop + d.offsetHeight / 2));
+        });
+    }
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    window.addEventListener('load', onScroll);
+    document.addEventListener('portfolio:language', onScroll);   // al cambiar de idioma cambia la altura
+    update();
+})();
+
+// --- "Explora el recorrido": abre (o cierra) las cards de logros una a una ---
+(function () {
+    const btn = document.getElementById('journeyToggle');
+    const stack = document.querySelector('.lqmm-accordion-stack');
+    if (!btn || !stack) return;
+
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const feature = btn.closest('.lqmm-journey-feature');
+    const cards = () => Array.from(stack.querySelectorAll('details.lqmm-pill-details'));
+    let timers = [];
+
+    function setExploring(on) {
+        btn.setAttribute('aria-expanded', String(on));
+        if (feature) feature.classList.toggle('is-exploring', on);
+    }
+
+    btn.addEventListener('click', () => {
+        timers.forEach(clearTimeout);
+        timers = [];
+
+        const opening = btn.getAttribute('aria-expanded') !== 'true';
+        setExploring(opening);
+
+        // en pantallas de una columna las cards quedan debajo: acercarlas
+        const top = stack.getBoundingClientRect().top;
+        if (opening && top > window.innerHeight * 0.6) {
+            window.scrollBy({ top: top - window.innerHeight * 0.3, behavior: reduce ? 'auto' : 'smooth' });
+        }
+
+        // se reutiliza el clic de cada card, así conservan su animación y la alineación de fotos
+        const list = opening ? cards().filter((d) => !d.open) : cards().filter((d) => d.open).reverse();
+        const step = reduce ? 0 : (opening ? 260 : 110);
+        list.forEach((d, i) => {
+            timers.push(setTimeout(() => d.querySelector('summary').click(), i * step));
+        });
+    });
+
+    // si la persona abre o cierra todas a mano, el botón lo refleja
+    document.addEventListener('toggle', () => {
+        const all = cards();
+        if (all.every((d) => d.open)) setExploring(true);
+        else if (all.every((d) => !d.open)) setExploring(false);
+    }, true);
+})();
