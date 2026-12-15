@@ -2798,29 +2798,6 @@ body {
 
 
 /* ══════════════════════════════════════════════════════════════
-   CAMBIO DE IDIOMA SUAVE (lo controla i18n.js)
-   El contenido se desvanece, cambia el texto con la página invisible
-   y vuelve a aparecer. La cabecera (con el selector) no se toca.
-   ══════════════════════════════════════════════════════════════ */
-html.lang-fx body > :not(.navbar):not(.editorial-grain):not(script):not(style),
-html.lang-fx .nav-links a {
-    transition: opacity 0.3s ease !important;
-}
-
-html.lang-out body > :not(.navbar):not(.editorial-grain):not(script):not(style),
-html.lang-out .nav-links a {
-    opacity: 0 !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html.lang-fx body > :not(.navbar):not(.editorial-grain):not(script):not(style),
-    html.lang-fx .nav-links a {
-        transition: none !important;
-    }
-}
-
-
-/* ══════════════════════════════════════════════════════════════
    BANDA DE ESPECIALIDADES: marquee continuo
    ══════════════════════════════════════════════════════════════ */
 .specialties-ticker-bar-burgundy {
@@ -3170,4 +3147,205 @@ html.lang-out .nav-links a {
     opacity: 1;
     transform: scale(1);
     transition-delay: 0.28s;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   PROYECTOS: inclinación suave + foco de luz con el ratón
+   Solo con ratón (no en pantallas táctiles) y sin "reducir
+   movimiento". index.js guarda la posición del cursor en
+   --mx / --my (foco) y --rx / --ry (inclinación).
+   ══════════════════════════════════════════════════════════════ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+    .proj-card-seamless .proj-media-box {
+        transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* la inclinación solo existe mientras el ratón está encima:
+       en reposo no hay transformación y la imagen se ve nítida */
+    .proj-card-seamless .proj-media-box:hover {
+        transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+
+    /* foco de luz que sigue al cursor (por debajo de flechas y puntos, sin bloquear clics) */
+    .proj-card-seamless .proj-media-box::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.22), transparent 60%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .proj-card-seamless .proj-media-box:hover::after {
+        opacity: 1;
+    }
+
+    /* zoom lento de la imagen */
+    .proj-card-seamless .carousel-slide img {
+        transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .proj-card-seamless .proj-media-box:hover .carousel-slide img {
+        transform: scale(1.035);
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CARRUSEL DE PROYECTOS: la siguiente diapositiva no debe asomar
+   La caja recortaba por fuera de su relleno de 2 rem, así que la franja
+   de 2 rem de la derecha dejaba ver el principio de la diapositiva
+   siguiente (y con el zoom, su imagen entraba en esa franja).
+   Ahora el relleno lo llevan las diapositivas y la caja recorta justo
+   en su borde. El aspecto en reposo es el mismo.
+   ══════════════════════════════════════════════════════════════ */
+.proj-card-seamless .proj-media-box.proj-carousel {
+    padding: 0;
+}
+
+.proj-card-seamless .carousel-slide {
+    padding: 2rem;
+    overflow: hidden;
+}
+
+@media (max-width: 480px) {
+    .proj-card-seamless .carousel-slide {
+        padding: 0;                    /* en móvil la caja ya no tenía relleno */
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   PROYECTOS: entrada de cada bloque y vida en la columna derecha
+   (index.js marca los elementos con pj-media / pj-title / pj-item
+   y añade pj-in cuando el bloque entra en pantalla)
+   ══════════════════════════════════════════════════════════════ */
+@keyframes pjSide  { from { opacity: 0; transform: translateX(28px); }  to { opacity: 1; transform: none; } }
+@keyframes pjMedia { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes pjUp    { from { opacity: 0; transform: translateY(18px); }  to { opacity: 1; transform: none; } }
+@keyframes pjLi    { from { opacity: 0; transform: translateX(10px); }  to { opacity: 1; transform: none; } }
+
+.pj-group:not(.pj-in) .pj-media,
+.pj-group:not(.pj-in) .pj-title,
+.pj-group:not(.pj-in) .pj-item {
+    opacity: 0;
+}
+
+/* la imagen entra desde la izquierda y el texto desde la derecha, uno detrás de otro */
+.pj-group.pj-in .pj-media {
+    animation: pjMedia 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.pj-group.pj-in .pj-item {
+    animation: pjSide 0.85s cubic-bezier(0.16, 1, 0.3, 1) calc(160ms + var(--k, 0) * 90ms) backwards;
+}
+
+/* el título del proyecto se "escribe", igual que los de las secciones */
+.pj-group.pj-in .pj-title {
+    animation: titleWipe 0.9s cubic-bezier(0.5, 0, 0.15, 1) calc(160ms + var(--k, 0) * 90ms) backwards;
+}
+
+/* en una sola columna se entra desde abajo (así no se sale de la pantalla por los lados) */
+@media (max-width: 1072px) {
+    .pj-group.pj-in .pj-media,
+    .pj-group.pj-in .pj-item {
+        animation-name: pjUp;
+    }
+}
+
+/* acordeones: un poco de vida */
+.proj-accordion .animated-details {
+    transition: border-color 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease,
+                transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proj-accordion .animated-details summary i {
+    display: inline-block;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* indicador que gira al abrir */
+.proj-accordion .animated-details summary::after {
+    content: '';
+    flex-shrink: 0;
+    margin: -2px 4px 0 auto;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--text-muted);
+    border-bottom: 1.5px solid var(--text-muted);
+    transform: rotate(-45deg);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.proj-accordion .animated-details[open] summary::after {
+    transform: rotate(45deg);
+    border-color: var(--burgundy);
+}
+
+@media (hover: hover) {
+    .proj-accordion .animated-details:not([open]):hover {
+        transform: translateX(4px);
+        border-color: var(--border-hover);
+    }
+
+    .proj-accordion .animated-details summary:hover i {
+        transform: scale(1.18) rotate(-8deg);
+    }
+}
+
+/* al abrir, el contenido entra línea a línea */
+.proj-accordion .animated-details[open] .proj-sublist li {
+    animation: pjLi 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--li, 0) * 45ms) backwards;
+}
+
+.proj-accordion .animated-details[open] .accordion-content-inner > p {
+    animation: pjLi 0.5s cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+}
+
+.proj-accordion .animated-details .proj-sublist li:nth-child(1) { --li: 0; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(2) { --li: 1; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(3) { --li: 2; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(4) { --li: 3; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(5) { --li: 4; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(6) { --li: 5; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(7) { --li: 6; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(8) { --li: 7; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(9) { --li: 8; }
+.proj-accordion .animated-details .proj-sublist li:nth-child(10) { --li: 9; }
+
+@media (prefers-reduced-motion: reduce) {
+    .pj-group.pj-in .pj-media,
+    .pj-group.pj-in .pj-item,
+    .pj-group.pj-in .pj-title,
+    .proj-accordion .animated-details[open] .proj-sublist li,
+    .proj-accordion .animated-details[open] .accordion-content-inner > p {
+        animation: none;
+    }
+
+    .pj-group:not(.pj-in) .pj-media,
+    .pj-group:not(.pj-in) .pj-title,
+    .pj-group:not(.pj-in) .pj-item {
+        opacity: 1;
+    }
+
+    .proj-accordion .animated-details:not([open]):hover,
+    .proj-accordion .animated-details summary:hover i {
+        transform: none;
+    }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   CAMBIO DE IDIOMA: fundido cruzado
+   El navegador mezcla la pantalla anterior con la nueva sin pasar por
+   una página en blanco (lo dispara i18n.js con startViewTransition).
+   ══════════════════════════════════════════════════════════════ */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.35s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }

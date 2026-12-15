@@ -251,7 +251,6 @@
     }
 
     let currentLang = null;
-    let fadeTimer = null;
 
     function setLanguage(lang, persist) {
         if (SUPPORTED.indexOf(lang) === -1) lang = SOURCE_LANG;
@@ -267,26 +266,23 @@
         }
     }
 
-    // Cambio con transición: el contenido se desvanece, se cambia el texto con la
-    // página invisible y vuelve a aparecer (los estilos están al final de style.css).
+    // Cambio de idioma con fundido cruzado: el navegador mezcla la pantalla anterior con la
+    // nueva (sin pasar por una página en blanco). Si no lo soporta, el cambio es instantáneo.
+    let targetLang = null;
+
     function changeLanguage(lang) {
-        if (SUPPORTED.indexOf(lang) === -1 || lang === currentLang) return;
+        if (SUPPORTED.indexOf(lang) === -1 || lang === (targetLang || currentLang)) return;
 
         const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (reduceMotion) { setLanguage(lang, true); return; }
+        if (reduceMotion || typeof document.startViewTransition !== 'function') {
+            setLanguage(lang, true);
+            return;
+        }
 
-        const root = document.documentElement;
-        clearTimeout(fadeTimer);
-        updateSwitch(lang);                          // el selector reacciona al instante
-        root.classList.add('lang-fx', 'lang-out');   // desvanecer
-
-        fadeTimer = setTimeout(() => {
-            setLanguage(lang, true);                 // cambiar textos con todo invisible
-            requestAnimationFrame(() => {
-                root.classList.remove('lang-out');   // volver a mostrar
-                fadeTimer = setTimeout(() => root.classList.remove('lang-fx'), 350);
-            });
-        }, 230);
+        targetLang = lang;
+        const transition = document.startViewTransition(() => setLanguage(lang, true));
+        const done = () => { if (targetLang === lang) targetLang = null; };
+        transition.finished.then(done, done);
     }
 
     function initialLanguage() {
