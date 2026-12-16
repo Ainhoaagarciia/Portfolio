@@ -3349,3 +3349,41 @@ body {
     animation-duration: 0.35s;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   ENLACES DEL MENÚ: el rótulo de la sección no queda tapado por la cabecera
+   La cabecera mide 75 / 60 / 56 px según el ancho y el primer rótulo de cada
+   sección está más o menos lejos de su inicio, así que el margen de llegada
+   se ajusta por tramos para dejar siempre unos 24 px libres.
+   ══════════════════════════════════════════════════════════════ */
+:root {
+    --am-sec: 0px;
+    --am-stack: 50px;
+    --am-contact: 0px;
+    --am-lift: 25px;          /* antes de aparecer, las secciones están 25 px más abajo (animate-on-scroll) */
+}
+
+@media (max-width: 1032px) {
+    :root { --am-sec: 20px; --am-stack: 35px; --am-contact: 4px; }
+}
+
+@media (max-width: 480px) {
+    :root { --am-sec: 32px; --am-stack: 31px; --am-contact: 48px; }
+}
+
+#sobre-mi, #experiencia, #trayectoria, #certificaciones, #proyectos, #logros {
+    scroll-margin-top: var(--am-sec);
+}
+
+#contacto { scroll-margin-top: var(--am-contact); }
+#stack    { scroll-margin-top: var(--am-stack); }
+
+/* mientras una sección aún no se ha revelado se compensa su desplazamiento de 25 px */
+#sobre-mi:not(.visible), #experiencia:not(.visible), #trayectoria:not(.visible),
+#certificaciones:not(.visible), #proyectos:not(.visible), #logros:not(.visible) {
+    scroll-margin-top: calc(var(--am-sec) + var(--am-lift));
+}
+
+#contacto:not(.visible)      { scroll-margin-top: calc(var(--am-contact) + var(--am-lift)); }
+#logros:not(.visible) #stack { scroll-margin-top: calc(var(--am-stack) + var(--am-lift)); }

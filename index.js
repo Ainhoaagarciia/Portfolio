@@ -446,3 +446,20 @@ function updateCarousel(carouselId, index) {
         observer.observe(card);
     });
 })();
+
+
+// --- Imágenes: se cargan "perezosamente", pero antes de llegar a los carruseles y a las cards ---
+// Así no hay parpadeos al deslizar un carrusel ni al abrir una card de logros.
+(function () {
+    if (!('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+            obs.unobserve(entry.target);
+        });
+    }, { rootMargin: '900px 0px' });
+
+    document.querySelectorAll('.proj-carousel, .lqmm-accordion-stack').forEach((el) => observer.observe(el));
+})();

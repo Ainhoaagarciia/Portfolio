@@ -12,6 +12,49 @@
     <meta property="og:image" content="https://ainhoaagarciia.github.io/Portfolio/img/og-portada.jpg">
     <meta property="og:url" content="https://ainhoaagarciia.github.io/Portfolio/">
 
+    <!-- Descripción para buscadores y datos para compartir el enlace -->
+    <meta name="description" content="Portfolio web personal de Ainhoa García Sanz. Explora mis proyectos, trayectoria, stack tecnológico, certificaciones y logros.">
+    <meta name="author" content="Ainhoa García Sanz">
+    <link rel="canonical" href="https://ainhoaagarciia.github.io/Portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ainhoa García Sanz">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:image:alt" content="Portada del portfolio de Ainhoa García Sanz">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ainhoa García Sanz | Mi Portfolio">
+    <meta name="twitter:description" content="Portfolio web personal de Ainhoa García Sanz. Explora mis proyectos, trayectoria, stack tecnológico, certificaciones y logros.">
+    <meta name="twitter:image" content="https://ainhoaagarciia.github.io/Portfolio/img/og-portada.jpg">
+
+    <!-- Datos estructurados (los lee Google; no se ven en la página) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Ainhoa García Sanz",
+      "url": "https://ainhoaagarciia.github.io/Portfolio/",
+      "jobTitle": "Full-Stack Developer",
+      "description": "Portfolio web personal de Ainhoa García Sanz. Explora mis proyectos, trayectoria, stack tecnológico, certificaciones y logros.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Zaragoza",
+        "addressCountry": "ES"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/ainhoa-garc%C3%ADa-sanz-234486365/",
+        "https://github.com/ainhoaagarciia"
+      ],
+      "knowsAbout": [
+        "Salesforce",
+        "SAP ABAP",
+        "AWS",
+        "React",
+        "TypeScript",
+        "Desarrollo Full-Stack"
+      ]
+    }
+    </script>
+
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
@@ -69,7 +112,7 @@
                     </p>
                 </div>
                 <div class="hero-image-box">
-                    <img src="./img/yofinal2.jpeg" alt="Ainhoa García Sanz" class="hero-profile-img">
+                    <img fetchpriority="high" src="./img/yofinal2.jpeg" alt="Ainhoa García Sanz" class="hero-profile-img">
                     <span class="side-vertical-label">Clean code. Real results.</span>
                     <div class="hero-badge-float">Enfocada en seguir creciendo profesionalmente!</div>
                 </div>
@@ -274,7 +317,7 @@
                             <p>Cambridge University P&A &middot; 2025</p>
                         </div>
                         <div class="cert-logo-slot" title="Cambridge">
-                            <img src="./img/logo cambridge sin fondo2.png" alt="Cambridge"
+                            <img loading="lazy" decoding="async" src="./img/logo cambridge sin fondo2.png" alt="Cambridge"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span style="display:none; font-size: 0.7rem; font-weight:700;">CAM</span>
                         </div>
@@ -286,7 +329,7 @@
                             <p>France Éducation Int. &middot; 2022</p>
                         </div>
                         <div class="cert-logo-slot" title="France Éducation International">
-                            <img src="./img/frances.png" alt="DELF"
+                            <img loading="lazy" decoding="async" src="./img/frances.png" alt="DELF"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span style="display:none; font-size: 0.7rem; font-weight:700;">DELF</span>
                         </div>
@@ -298,7 +341,7 @@
                             <p>Logali Group &middot; 2025</p>
                         </div>
                         <div class="cert-logo-slot" title="Logali Group">
-                            <img src="./img/logali.png" alt="Logali"
+                            <img loading="lazy" decoding="async" src="./img/logali.png" alt="Logali"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span style="display:none; font-size:0.7rem; font-weight:700;">SAP</span>
                         </div>
@@ -310,7 +353,7 @@
                             <p>Inaem Orienta Aragón &middot; 2025</p>
                         </div>
                         <div class="cert-logo-slot" title="AWS">
-                            <img src="logo-aws.png" alt="AWS"
+                            <img loading="lazy" decoding="async" src="logo-aws.png" alt="AWS"
                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                             <span style="display:none;font-size: 1.3rem; font-weight:700;"><i
                                     class="fa-brands fa-aws"></i></span>
@@ -335,15 +378,15 @@
                 <div class="proj-card-seamless">
                     <div class="proj-media-box proj-carousel" id="carousel-musicmates">
                         <div class="carousel-track">
-                            <div class="carousel-slide active"><img src="./img/MusicMatesLogo.png" alt="MusicMates 1">
+                            <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/MusicMatesLogo.png" alt="MusicMates 1">
                             </div>
-                            <div class="carousel-slide"><img src="./img/landingpage.png" alt="MusicMates 2">
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/landingpage.png" alt="MusicMates 2">
                             </div>
-                            <div class="carousel-slide"><img src="./img/arquitectura2.png" alt="MusicMates 2">
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/arquitectura2.png" alt="MusicMates 2">
                             </div>
-                            <div class="carousel-slide"><img src="./img/finalmusicmates.png" alt="MusicMates 2">
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/finalmusicmates.png" alt="MusicMates 2">
                             </div>
-                            <div class="carousel-slide"><img src="./img/ingenia nosotras.jpg" alt="MusicMates 3"></div>
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/ingenia nosotras.jpg" alt="MusicMates 3"></div>
 
                         </div>
                         <button class="carousel-btn prev"
@@ -430,13 +473,13 @@
                 <div class="proj-card-seamless">
                     <div class="proj-media-box proj-carousel" id="carousel-nasa">
                         <div class="carousel-track">
-                            <div class="carousel-slide active"><img src="./img/60SecondsToMars.png"
+                            <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/60SecondsToMars.png"
                                     alt="Pantalla de inicio de 60 Seconds to Mars"></div>
-                            <div class="carousel-slide"><img src="./img/arquitecturaNASASpace.jpeg"
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/arquitecturaNASASpace.jpeg"
                                     alt="Arquitectura tecnológica de 60 Seconds to Mars"></div>
-                            <div class="carousel-slide"><img src="./img/Todos2.jpeg"
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/Todos2.jpeg"
                                     alt="Equipo Ebro Bite en NASA Space Apps Challenge Zaragoza"></div>
-                            <div class="carousel-slide"><img src="./img/final NASA.jpeg"
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/final NASA.jpeg"
                                     alt="Participantes en la clausura del NASA Space Apps Challenge Zaragoza 2026">
                             </div>
                         </div>
@@ -517,11 +560,11 @@
                 <div class="proj-card-seamless">
                     <div class="proj-media-box proj-carousel" id="carousel-redwood">
                         <div class="carousel-track">
-                            <div class="carousel-slide active"><img src="./img/LogoRG Blanco.png" alt="Redwood 1">
+                            <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/LogoRG Blanco.png" alt="Redwood 1">
                             </div>
-                            <div class="carousel-slide active"><img src="./img/redwood grill web.png" alt="Redwood 1">
+                            <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/redwood grill web.png" alt="Redwood 1">
                             </div>
-                            <div class="carousel-slide"><img src="./img/redwood grill nosotras2.jpg" alt="Redwood 2">
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/redwood grill nosotras2.jpg" alt="Redwood 2">
                             </div>
                         </div>
                         <button class="carousel-btn prev"
@@ -629,7 +672,7 @@
                                 <p>Competición de Amazon Web Services (AWS) organizada junto a NTT Data, en la que
                                     fuimos ganadores en la fase regional de Aragón.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/aws national 2.jpeg" alt="AWS JAM Aragón" class="achievement-thumb">
+                                    <img loading="lazy" decoding="async" src="./img/aws national 2.jpeg" alt="AWS JAM Aragón" class="achievement-thumb">
                                 </div>
                             </div>
                         </div>
@@ -650,7 +693,7 @@
                                     conseguimos el tercer
                                     puesto con nuestro proyecto de final de grado, MusicMates.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/ingenia nosotras.jpg" alt="Premios Ingenia"
+                                    <img loading="lazy" decoding="async" src="./img/ingenia nosotras.jpg" alt="Premios Ingenia"
                                         class="achievement-thumb">
                                 </div>
                             </div>
@@ -670,7 +713,7 @@
                                 <p>Competición de Amazon Web Services (AWS) en la que logramos llegar a la final
                                     nacional celebrada en Valencia.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/aws national gameday.jpg" alt="AWS National Gameday"
+                                    <img loading="lazy" decoding="async" src="./img/aws national gameday.jpg" alt="AWS National Gameday"
                                         class="achievement-thumb">
                                 </div>
                             </div>
@@ -691,7 +734,7 @@
                                     horas desarrollamos “60 Seconds to Mars: The Solar Storm Protocol”, un juego web
                                     educativo sobre gestión de recursos y supervivencia en Marte.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/TodosNASA.jpeg"
+                                    <img loading="lazy" decoding="async" src="./img/TodosNASA.jpeg"
                                         alt="Equipo Ebro Bite en NASA Space Apps Challenge Zaragoza"
                                         class="achievement-thumb">
                                 </div>
@@ -712,7 +755,7 @@
                                 <p>Concurso de emprendimiento e innovación tecnológica promovido por el Instituto
                                     Tecnológico de Aragón (ITA) e Innoland.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/innoland.jpg" alt="Innovafest Aragón" class="achievement-thumb">
+                                    <img loading="lazy" decoding="async" src="./img/innoland.jpg" alt="Innovafest Aragón" class="achievement-thumb">
                                 </div>
                             </div>
                         </div>
@@ -731,7 +774,7 @@
                                 <p>Participación en diferentes hackatones como "The Wave Hackaton 2026" y otros retos tecnológicos desde 2024 con empresas del sector: Hiberus,
                                     KPMG, GFT Technologies y NTT Data.</p>
                                 <div class="achievement-img-container">
-                                    <img src="./img/thewave.jpg" alt="Hackatones" class="achievement-thumb">
+                                    <img loading="lazy" decoding="async" src="./img/thewave.jpg" alt="Hackatones" class="achievement-thumb">
                                 </div>
                             </div>
                         </div>
