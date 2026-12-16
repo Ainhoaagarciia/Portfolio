@@ -9,6 +9,7 @@
      esté partido en líneas o con qué sangría, los espacios se normalizan).
    · También traduce los atributos alt / title / aria-label / placeholder
      y el <title> de la pestaña.
+   · Un enlace con ?lang=en (o ?lang=es) abre la web directamente en ese idioma.
    · El idioma elegido se guarda en localStorage. La primera vez se usa el
      idioma del navegador (español si empieza por "es", inglés en otro caso).
 
@@ -263,7 +264,19 @@
 
         if (persist) {
             try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) { /* modo privado, etc. */ }
+            syncUrl(lang);
         }
+    }
+
+    // Si la dirección lleva ?lang=..., se actualiza al cambiar de idioma: así al recargar
+    // (o al copiar el enlace) se conserva el idioma elegido. Si no lo lleva, no se toca.
+    function syncUrl(lang) {
+        try {
+            const url = new URL(window.location.href);
+            if (!url.searchParams.has('lang')) return;
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+        } catch (e) { /* p. ej. abierto como archivo local */ }
     }
 
     // Cambio de idioma con fundido cruzado: el navegador mezcla la pantalla anterior con la
@@ -286,6 +299,12 @@
     }
 
     function initialLanguage() {
+        // un enlace con ?lang=en (o ?lang=es) abre la web en ese idioma
+        try {
+            const q = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+            if (q && SUPPORTED.indexOf(q) !== -1) return q;
+        } catch (e) { /* sin URLSearchParams */ }
+
         try {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved && SUPPORTED.indexOf(saved) !== -1) return saved;
