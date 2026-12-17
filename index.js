@@ -463,3 +463,21 @@ function updateCarousel(carouselId, index) {
 
     document.querySelectorAll('.proj-carousel, .lqmm-accordion-stack').forEach((el) => observer.observe(el));
 })();
+
+
+// --- Teclado en los carruseles: flechas ← → en la galería y Enter / espacio en los puntos ---
+(function () {
+    document.querySelectorAll('.proj-carousel').forEach((box) => {
+        box.addEventListener('keydown', (e) => {
+            if (e.target !== box) return;                 // solo con el foco en la propia galería
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); moveCarousel(box.id, -1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); moveCarousel(box.id, 1); }
+        });
+    });
+
+    document.querySelectorAll('.carousel-dots .dot[role="button"]').forEach((dot) => {
+        dot.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dot.click(); }
+        });
+    });
+})();

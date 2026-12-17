@@ -3387,3 +3387,43 @@ body {
 
 #contacto:not(.visible)      { scroll-margin-top: calc(var(--am-contact) + var(--am-lift)); }
 #logros:not(.visible) #stack { scroll-margin-top: calc(var(--am-stack) + var(--am-lift)); }
+
+
+/* ══════════════════════════════════════════════════════════════
+   ACCESIBILIDAD (no cambia nada para quien usa ratón)
+   ══════════════════════════════════════════════════════════════ */
+/* "Saltar al contenido": oculto hasta que se llega a él con el tabulador */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 3000;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 8px;
+    background: var(--burgundy);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+main:focus {
+    outline: none;
+}
+
+/* foco visible solo al navegar con teclado en la galería y en sus puntos */
+.proj-carousel:focus-visible {
+    outline: 2px solid var(--burgundy) !important;
+    outline-offset: 4px;
+}
+
+.carousel-dots .dot:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 3px;
+}

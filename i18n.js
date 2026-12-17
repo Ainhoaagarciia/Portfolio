@@ -151,6 +151,18 @@
         "Seis retos. Un mismo impulso.": "Six challenges. One shared drive.",
         "Explora el recorrido": "Explore the journey",
         "Cerrar el recorrido": "Close the journey",
+        "Saltar al contenido": "Skip to content",
+        "Imagen anterior": "Previous image",
+        "Imagen siguiente": "Next image",
+        "Ir a la imagen 1": "Go to image 1",
+        "Ir a la imagen 2": "Go to image 2",
+        "Ir a la imagen 3": "Go to image 3",
+        "Ir a la imagen 4": "Go to image 4",
+        "Ir a la imagen 5": "Go to image 5",
+        "Galería de MusicMates": "MusicMates gallery",
+        "Galería de 60 Seconds to Mars": "60 Seconds to Mars gallery",
+        "Galería de Redwood Grill": "Redwood Grill gallery",
+        "carrusel": "carousel",
         "Hackathon The Wave Zaragoza & Otros": "The Wave Hackathon Zaragoza & Others",
         "Participación en diferentes hackatones como \"The Wave Hackaton 2026\" y otros retos tecnológicos desde 2024 con empresas del sector: Hiberus, KPMG, GFT Technologies y NTT Data.": "Participation in various hackathons such as \"The Wave Hackaton 2026\" and other tech challenges since 2024 with industry companies: Hiberus, KPMG, GFT Technologies and NTT Data.",
         "Mi stack tecnológico": "My tech stack",
@@ -172,7 +184,7 @@
     };
 
     const SUPPORTED = [SOURCE_LANG].concat(Object.keys(translations));
-    const ATTRS = ['alt', 'title', 'aria-label', 'placeholder'];
+    const ATTRS = ['alt', 'title', 'aria-label', 'aria-roledescription', 'placeholder'];
 
     const normalize = (s) => s.replace(/\s+/g, ' ').trim();
 

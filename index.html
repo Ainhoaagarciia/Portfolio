@@ -61,6 +61,8 @@
 
 <body>
 
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
     <div class="editorial-grain"></div>
 
     <!-- NAVEGACIÓN -->
@@ -99,6 +101,7 @@
     </nav>
 
     <!-- HERO SECTION -->
+    <main id="contenido" tabindex="-1">
     <header class="hero animate-on-scroll">
         <div class="container">
             <span class="hero-top-tag">— MI PORTFOLIO</span>
@@ -376,7 +379,8 @@
 
                 <!-- PROYECTO 1: MUSICMATES -->
                 <div class="proj-card-seamless">
-                    <div class="proj-media-box proj-carousel" id="carousel-musicmates">
+                    <div class="proj-media-box proj-carousel" id="carousel-musicmates" role="region" aria-roledescription="carrusel"
+                        aria-label="Galería de MusicMates" tabindex="0">
                         <div class="carousel-track">
                             <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/MusicMatesLogo.png" alt="MusicMates 1">
                             </div>
@@ -389,17 +393,17 @@
                             <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/ingenia nosotras.jpg" alt="MusicMates 3"></div>
 
                         </div>
-                        <button class="carousel-btn prev"
+                        <button class="carousel-btn prev" type="button" aria-label="Imagen anterior"
                             onclick="moveCarousel('carousel-musicmates', -1)">&#10094;</button>
-                        <button class="carousel-btn next"
+                        <button class="carousel-btn next" type="button" aria-label="Imagen siguiente"
                             onclick="moveCarousel('carousel-musicmates', 1)">&#10095;</button>
                         <!-- Puntos indicadores -->
                         <div class="carousel-dots">
-                            <span class="dot active" onclick="currentSlide('carousel-musicmates', 0)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-musicmates', 1)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-musicmates', 2)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-musicmates', 3)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-musicmates', 4)"></span>
+                            <span class="dot active" role="button" tabindex="0" aria-label="Ir a la imagen 1" onclick="currentSlide('carousel-musicmates', 0)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 2" onclick="currentSlide('carousel-musicmates', 1)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 3" onclick="currentSlide('carousel-musicmates', 2)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 4" onclick="currentSlide('carousel-musicmates', 3)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 5" onclick="currentSlide('carousel-musicmates', 4)"></span>
                         </div>
                     </div>
 
@@ -460,10 +464,10 @@
                     <div class="proj-footer-row"
                         style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;">
                         <div class="proj-award-text">3er Premio Ingenia XIX</div>
-                        <a href="https://music-mates.netlify.app/" target="_blank" class="proj-link-text">
+                        <a href="https://music-mates.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link-text">
                             Landing Page <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i></a>
                         <br>
-                        <a href="https://drive.google.com/file/d/1dzNEub767w-3lNImandQ0UGZ9rmWbut0/view" target="_blank"
+                        <a href="https://drive.google.com/file/d/1dzNEub767w-3lNImandQ0UGZ9rmWbut0/view" target="_blank" rel="noopener noreferrer"
                             class="proj-link-text">Vídeo por MusicMates <i class="fa-solid fa-arrow-right"
                                 style="font-size: 0.7rem;"></i></a>
                     </div>
@@ -471,7 +475,8 @@
 
                 <!-- PROYECTO 2: NASA SPACE APPS CHALLENGE -->
                 <div class="proj-card-seamless">
-                    <div class="proj-media-box proj-carousel" id="carousel-nasa">
+                    <div class="proj-media-box proj-carousel" id="carousel-nasa" role="region" aria-roledescription="carrusel"
+                        aria-label="Galería de 60 Seconds to Mars" tabindex="0">
                         <div class="carousel-track">
                             <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/60SecondsToMars.png"
                                     alt="Pantalla de inicio de 60 Seconds to Mars"></div>
@@ -483,13 +488,13 @@
                                     alt="Participantes en la clausura del NASA Space Apps Challenge Zaragoza 2026">
                             </div>
                         </div>
-                        <button class="carousel-btn prev" onclick="moveCarousel('carousel-nasa', -1)">&#10094;</button>
-                        <button class="carousel-btn next" onclick="moveCarousel('carousel-nasa', 1)">&#10095;</button>
+                        <button class="carousel-btn prev" type="button" aria-label="Imagen anterior" onclick="moveCarousel('carousel-nasa', -1)">&#10094;</button>
+                        <button class="carousel-btn next" type="button" aria-label="Imagen siguiente" onclick="moveCarousel('carousel-nasa', 1)">&#10095;</button>
                         <div class="carousel-dots">
-                            <span class="dot active" onclick="currentSlide('carousel-nasa', 0)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-nasa', 1)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-nasa', 2)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-nasa', 3)"></span>
+                            <span class="dot active" role="button" tabindex="0" aria-label="Ir a la imagen 1" onclick="currentSlide('carousel-nasa', 0)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 2" onclick="currentSlide('carousel-nasa', 1)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 3" onclick="currentSlide('carousel-nasa', 2)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 4" onclick="currentSlide('carousel-nasa', 3)"></span>
                         </div>
                     </div>
 
@@ -558,24 +563,25 @@
 
                 <!-- PROYECTO 3: REDWOOD GRILL -->
                 <div class="proj-card-seamless">
-                    <div class="proj-media-box proj-carousel" id="carousel-redwood">
+                    <div class="proj-media-box proj-carousel" id="carousel-redwood" role="region" aria-roledescription="carrusel"
+                        aria-label="Galería de Redwood Grill" tabindex="0">
                         <div class="carousel-track">
                             <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/LogoRG Blanco.png" alt="Redwood 1">
                             </div>
-                            <div class="carousel-slide active"><img loading="lazy" decoding="async" src="./img/redwood grill web.png" alt="Redwood 1">
+                            <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/redwood grill web.png" alt="Redwood 1">
                             </div>
                             <div class="carousel-slide"><img loading="lazy" decoding="async" src="./img/redwood grill nosotras2.jpg" alt="Redwood 2">
                             </div>
                         </div>
-                        <button class="carousel-btn prev"
+                        <button class="carousel-btn prev" type="button" aria-label="Imagen anterior"
                             onclick="moveCarousel('carousel-redwood', -1)">&#10094;</button>
-                        <button class="carousel-btn next"
+                        <button class="carousel-btn next" type="button" aria-label="Imagen siguiente"
                             onclick="moveCarousel('carousel-redwood', 1)">&#10095;</button>
                         <!-- Puntos indicadores -->
                         <div class="carousel-dots">
-                            <span class="dot active" onclick="currentSlide('carousel-redwood', 0)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-redwood', 1)"></span>
-                            <span class="dot" onclick="currentSlide('carousel-redwood', 2)"></span>
+                            <span class="dot active" role="button" tabindex="0" aria-label="Ir a la imagen 1" onclick="currentSlide('carousel-redwood', 0)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 2" onclick="currentSlide('carousel-redwood', 1)"></span>
+                            <span class="dot" role="button" tabindex="0" aria-label="Ir a la imagen 3" onclick="currentSlide('carousel-redwood', 2)"></span>
                         </div>
                     </div>
 
@@ -874,9 +880,9 @@
                         <div class="cm-subbox">
                             <span class="cm-label">Perfiles profesionales</span>
                             <div class="cm-socials-inline">
-                                <a href="https://www.linkedin.com/in/ainhoa-garc%C3%ADa-sanz-234486365/" target="_blank"
+                                <a href="https://www.linkedin.com/in/ainhoa-garc%C3%ADa-sanz-234486365/" target="_blank" rel="noopener noreferrer"
                                     class="cm-sublink">LinkedIn <i class="fa-solid fa-arrow-right"></i></a>
-                                <a href="https://github.com/ainhoaagarciia" target="_blank" class="cm-sublink">GitHub <i
+                                <a href="https://github.com/ainhoaagarciia" target="_blank" rel="noopener noreferrer" class="cm-sublink">GitHub <i
                                         class="fa-solid fa-arrow-right"></i></a>
                             </div>
                         </div>
@@ -890,6 +896,8 @@
         </div>
         </div>
     </section>
+    </main>
+
     <script src="i18n.js"></script>
     <script src="index.js"></script>
 </body>
