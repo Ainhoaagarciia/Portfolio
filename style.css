@@ -3427,3 +3427,50 @@ main:focus {
     outline: 2px solid var(--burgundy);
     outline-offset: 3px;
 }
+
+
+/* ══════════════════════════════════════════════════════════════
+   HERO EN PANTALLAS BAJAS (portátiles): los botones se ven sin hacer scroll
+   La foto (420 px) ocupa la primera fila de la cuadrícula y los botones van
+   debajo, así que en ventanas bajas se compactan los espacios y la foto se
+   adapta a la altura disponible. En un monitor alto no cambia nada.
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 1033px) and (max-height: 820px) {
+    .hero {
+        padding-top: 6.5rem;
+    }
+
+    .hero-top-tag {
+        margin-bottom: 1.25rem;
+    }
+
+    .hero-grid {
+        row-gap: 2rem;                 /* antes 4rem: era el hueco entre la foto/texto y los botones */
+    }
+
+    .hero-image-box {
+        height: min(420px, calc(100vh - 253px));
+    }
+}
+
+@media (min-width: 1033px) and (max-height: 700px) {
+    .hero {
+        padding-top: 5.75rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .hero-top-tag {
+        margin-bottom: 1rem;
+    }
+
+    .hero-grid {
+        row-gap: 1.5rem;
+    }
+
+    .hero-image-box {
+        height: max(280px, min(420px, calc(100vh - 229px)));
+    }
+}
+.proj-card-seamless .carousel-slide {
+    background: transparent !important;
+}
